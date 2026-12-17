@@ -198,6 +198,7 @@ namespace MeshCentralRouter
             wc.onStringData += Wc_onStringData;
             wc.onSendOk += Wc_onSendOk;
             wc.TLSCertCheck = webSocketClient.TLSCertificateCheck.Fingerprint;
+            wc.clientAuthCert = parent.clientAuthCert;
             wc.Start(wsurl, certhash, null);
         }
 
@@ -215,6 +216,7 @@ namespace MeshCentralRouter
             wc.onStringData += Wc_onStringData;
             wc.onSendOk += Wc_onSendOk;
             wc.TLSCertCheck = webSocketClient.TLSCertificateCheck.Fingerprint;
+            wc.clientAuthCert = parent.clientAuthCert;
             wc.Start(wsurl, certhash, null);
         }
 
