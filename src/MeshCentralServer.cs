@@ -50,6 +50,7 @@ namespace MeshCentralRouter
         public bool disconnectMsg2FASent = false;
         public X509Certificate2 disconnectCert;
         public string authCookie = null;
+        public X509Certificate2 clientAuthCert = null;
         public string rauthCookie = null;
         public string loginCookie = null;
         public string wshash = null;
@@ -157,6 +158,7 @@ namespace MeshCentralRouter
             }
 
             wc = new webSocketClient();
+            this.clientAuthCert = clientAuthCert;
             wc.clientAuthCert = clientAuthCert;
             wc.extraHeaders = extraHeaders;
             wc.onStateChanged += new webSocketClient.onStateChangedHandler(changeStateEx);

@@ -34,6 +34,7 @@ namespace MeshCentralRouter
         private int size = 0;
         private string[] args = null;
         private string serverTlsCertHash = null;
+        public X509Certificate2 clientAuthCert = null;
 
         public UpdateForm(string url, string hash, int size, string[] args, string serverhash)
         {
@@ -71,6 +72,7 @@ namespace MeshCentralRouter
         private void DownloadUpdate()
         {
             HttpWebRequest webRequest = (HttpWebRequest)WebRequest.Create(url);
+            if (clientAuthCert != null) { webRequest.ClientCertificates.Add(clientAuthCert); }
             Uri x = webRequest.RequestUri;
             webRequest.Method = "GET";
             webRequest.Timeout = 10000;

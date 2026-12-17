@@ -528,6 +528,7 @@ namespace MeshCentralRouter
       wc.onBinaryData += Wc_onBinaryData;
       wc.onStringData += Wc_onStringData;
       wc.TLSCertCheck = webSocketClient.TLSCertificateCheck.Fingerprint;
+      wc.clientAuthCert = server.clientAuthCert;
       wc.Start(u, server.wshash, null);
     }
 
